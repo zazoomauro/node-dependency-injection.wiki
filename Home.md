@@ -24,7 +24,7 @@ let container = new ContainerBuilder()
 container.register('mailer', Mailer)
 ```
 
-An improvement to the class to make it more flexible would be to allow the container to set the transport used. 
+An improvement to the class to make it more flexible would be to allow the container to set the transport used.
 If you change the class so this is passed into the constructor:
 
 ```js
