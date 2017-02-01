@@ -1,20 +1,50 @@
 The Node Dependency Injection component allows you to standardize and centralize the way objects are constructed in your application.
 
-The Node Dependency Injection component allows you to standardize and centralize the way objects are constructed in your application.
+## Basic usage
 
-[![Npm Version](https://badge.fury.io/js/node-dependency-injection.svg)](https://badge.fury.io/js/node-dependency-injection)
-[![Build Status](https://travis-ci.org/zazoomauro/node-dependency-injection.svg?branch=master)](https://travis-ci.org/zazoomauro/node-dependency-injection)
-[![Code Coverage](https://codecov.io/gh/zazoomauro/node-dependency-injection/branch/master/graph/badge.svg)](https://codecov.io/gh/zazoomauro/node-dependency-injection)
-[![Coding Standard](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](http://standardjs.com/)
-[![Npm Downloads](https://img.shields.io/npm/dm/node-dependency-injection.svg?maxAge=2592000)](https://www.npmjs.com/package/node-dependency-injection)
-[![License](https://img.shields.io/npm/l/node-dependency-injection.svg?maxAge=2592000?style=plastic)](https://github.com/zazoomauro/node-dependency-injection/blob/master/LICENSE)
+You might have a simple class like the following `Mailer` that you want to make available as a service:
 
-Resources
----------
+```js
+class Mailer {
+    constructor () {
+        this._transport = 'sendmail'
+    }
+}
 
-- [Getting Started](https://zazoomauro.github.io/node-dependency-injection/getting-started/)
-- [Documentation](https://zazoomauro.github.io/node-dependency-injection/)
-- [Collaboration and pull requests](CONTRIBUTING.md)
-- [Milestones](https://github.com/zazoomauro/node-dependency-injection/milestones)
-- [Twitter](https://twitter.com/zazoomauro): @zazoomauro
-- [Changelog](CHANGELOG.md)
+export default Mailer
+```
+
+You can register this in the container as a service:
+
+```js
+import {ContainerBuilder} from 'node-dependency-injection'
+import Mailer from './Mailer'
+
+let container = new ContainerBuilder()
+container.register('mailer', Mailer)
+```
+
+An improvement to the class to make it more flexible would be to allow the container to set the transport used. 
+If you change the class so this is passed into the constructor:
+
+```js
+class Mailer {
+    constructor (transport) {
+        this._transport = tansport
+    }
+}
+
+export default Mailer
+```
+
+Then you can set the choice of transport in the container:
+
+```js
+import {ContainerBuilder} from 'node-dependency-injection'
+import Mailer from './Mailer'
+
+let container = new ContainerBuilder()
+container
+  .register('mailer', Mailer)
+  .addArgument('sendmail')
+```
