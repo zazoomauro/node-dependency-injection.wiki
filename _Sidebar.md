@@ -2,6 +2,8 @@
 
 **[Configuration files](ConfigurationFiles)**
 
+**[Imports](Imports)**
+
 **[Compiling container](CompilingContainer)**
 
 **[Compiler Pass](CompilerPass)**
@@ -14,4 +16,4 @@
 
 **[Parameters](Parameters)**
 
-**[Imports](Imports)**
+**[Lazy Service](LazyService)**
