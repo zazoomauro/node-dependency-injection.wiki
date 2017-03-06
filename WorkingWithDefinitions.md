@@ -1,0 +1,44 @@
+Working with definitions
+------------------------
+
+You may sometimes want to use definitions to build your container or to modify the container behaviour, for example in compiler pass process methods.
+
+### Using definition to build your container
+```js
+import {ContainerBuilder, Definition} from 'node-dependency-injection'
+
+let container = new ContainerBuilder()
+let definition = new Definition(SomeClass)
+container.setDefinition('some_manager', definition)
+```
+
+This is a shortcut of
+
+```js
+import {ContainerBuilder, Definition} from 'node-dependency-injection'
+
+let container = new ContainerBuilder()
+container.register('some_manager', SomeClass)
+```
+
+You can also send arguments in the definition constructor like:
+
+```js
+import {ContainerBuilder, Definition, PackageReference} from 'node-dependency-injection'
+
+let container = new ContainerBuilder()
+let definition = new Definition(SomeClass, [
+	'some_string_dependency', 
+	new PackageReference('some-npm-package')
+])
+container.setDefinition('some_manager', definition)
+```
+
+### Container definition methods
+
+* **findTaggedServiceIds**(**string** _tagName_): **Map** `get a list of tagged services Definitions`
+* **hasDefinition**(**string** _serviceName_): **boolean** `find out if there is an serviceName definition`
+* **has**(**string** _serviceName_): **boolean** `find out if there is an serviceName definition or alias`
+* **getDefinition**(**string** _serviceName_): **Definition** `get the serviceName definition`
+* **findDefinition**(**string** _serviceName_): **Definition** `get the definition with the serviceName ID or alias`
+* **setDefinition**(**Definition** _definition_): **Definition** `sets a definition to register in to the container`

@@ -6,8 +6,8 @@ Setting up the Container with Configuration Files
 import {ContainerBuilder, YamlFileLoader} from 'node-dependency-injection'
 
 let container = new ContainerBuilder()
-let loader = new YamlFileLoader(container, 'services.yaml')
-loader.load()
+let loader = new YamlFileLoader(container)
+loader.load('/path/to/file.yml')
 ```
 
 ##### Loading a JSON config file:
@@ -15,8 +15,8 @@ loader.load()
 import {ContainerBuilder, JsonFileLoader} from 'node-dependency-injection'
 
 let container = new ContainerBuilder()
-let loader = new JsonFileLoader(container, 'services.json')
-loader.load()
+let loader = new JsonFileLoader(container)
+loader.load('/path/to/file.json')
 ```
 
 ##### Loading a JS config file:
@@ -24,8 +24,8 @@ loader.load()
 import {ContainerBuilder, JsFileLoader} from 'node-dependency-injection'
 
 let container = new ContainerBuilder()
-let loader = new JsFileLoader(container, 'services.js')
-loader.load()
+let loader = new JsFileLoader(container)
+loader.load('/path/to/file.js')
 ```
 
 You can now set up the newsletter_manager and mailer services using config files:

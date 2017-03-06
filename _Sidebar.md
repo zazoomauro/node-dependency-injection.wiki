@@ -6,6 +6,8 @@
 
 **[Compiler Pass](CompilerPass)**
 
+**[Working with definitions](WorkingWithDefinitions)**
+
 **[Aliasing](Aliasing)**
 
 **[Tagging](Tagging)**
