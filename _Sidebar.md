@@ -1,6 +1,6 @@
 **[Installation](GettingStarted)**
 
-**[Configuration files](ConfigurationFiles)**
+**[Configuration files](ConfigurationFiles)** 
 
 **[Imports](Imports)**
 
@@ -10,6 +10,10 @@
 
 **[Working with definitions](WorkingWithDefinitions)**
 
+**[Using a Factory to Create Services](Factory)**
+
+**[Ignoring Missing Dependencies](MissingDependencies)**
+
 **[Aliasing](Aliasing)**
 
 **[Tagging](Tagging)**
@@ -17,3 +21,5 @@
 **[Parameters](Parameters)**
 
 **[Lazy Service](LazyService)**
+
+**[Deprecating Services](Deprecated)**
