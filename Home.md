@@ -48,3 +48,8 @@ container
   .register('mailer', Mailer)
   .addArgument('sendmail')
 ```
+
+You could then get your mailer service from the container like this:
+
+```js
+```
