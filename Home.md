@@ -52,4 +52,11 @@ container
 You could then get your mailer service from the container like this:
 
 ```js
+import {ContainerBuilder} from 'node-dependency-injection'
+
+let container = new ContainerBuilder()
+
+// ...
+
+let mailer = container.get('mailer');
 ```
