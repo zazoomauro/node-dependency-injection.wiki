@@ -42,3 +42,4 @@ container.setDefinition('some_manager', definition)
 * **getDefinition**(**string** _serviceName_): **Definition** `get the serviceName definition`
 * **findDefinition**(**string** _serviceName_): **Definition** `get the definition with the serviceName ID or alias`
 * **setDefinition**(**Definition** _definition_): **Definition** `sets a definition to register in to the container`
+* **removeDefinition**(**string** _serviceName_): **boolean** `removes an already set definition`
