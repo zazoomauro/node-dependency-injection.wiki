@@ -14,6 +14,8 @@
 
 **[Ignoring Missing Dependencies](MissingDependencies)**
 
+**[Marking Services as Public / Private](Private)**
+
 **[Aliasing](Aliasing)**
 
 **[Tagging](Tagging)**
