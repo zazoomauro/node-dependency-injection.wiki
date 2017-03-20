@@ -24,3 +24,23 @@ import {ContainerBuilder, JsFileLoader} from 'node-dependency-injection'
 let container = new ContainerBuilder()
 container.addCompilerPass(new CustomPass())
 ```
+
+### Controlling the pass ordering
+
+The optimisation passes run first and include tasks such as resolving references within the definitions. When registering compiler passes using addCompilerPass(), you can configure when your compiler pass is run. By default, they are run before the optimisation passes.
+
+You can use the following constants to determine when your pass is executed:
+
+- `PassConfig.TYPE_BEFORE_OPTIMIZATION`
+- `PassConfig.TYPE_OPTIMIZE`
+
+For example, to run your custom pass after the default removal passes have been run, use:
+
+```js
+import {PassConfig} from 'node-dependency-injection'
+
+container.addCompilerPass(new CustomPass(), PassConfig.TYPE_OPTIMIZE)
+```
+
+The default pass config type is `PassConfig.TYPE_BEFORE_OPTIMIZATION`.
+`PassConfig.TYPE_OPTIMIZE ` will override the actual container optimization on compile
