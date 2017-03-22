@@ -132,3 +132,53 @@ let container = new ContainerBuilder()
 
 let newsletterManager = container.get('newsletter_manager')
 ```
+
+### Optional Dependencies: Setter Injection
+
+Injecting dependencies into the constructor in this manner is an excellent way of ensuring that the dependency is available to use. If you have optional dependencies for a class, then "setter injection" may be a better option. This means injecting the dependency using a method call rather than through the constructor. The class would look like this:
+
+```js
+import Mailer from './Mailer'
+
+class NewsletterManager {
+  constructor {
+    this._mailer = null
+  }
+
+  /**
+   * @param {Mailer} mailer
+   */
+  setMailer(mailer) {
+    this.mailer = mailer;
+  }
+
+  // ...
+}
+```
+
+Injecting the dependency by the setter method just needs a change of syntax:
+
+###### YAML
+```yaml
+services:
+    app.mailer:
+        # ...
+
+    app.newsletter_manager:
+        class: ./NewsletterManager
+        calls:
+            - [setMailer, ['@app.mailer']]
+```
+
+###### JS
+```js
+import {Reference, Definition} from 'node-dependency-inection'
+import NewsletterManager from './Service/NewsletterManager'
+
+// ...
+
+definition = new Definition(NewsletterManager)
+definition.addMethodCall('setMailer', [new Reference('app.mailer')])
+
+container.setDefinition('app.newsletter_manager', definition)
+```

@@ -15,8 +15,8 @@ container
 ```yaml
 services:
     app.newsletter_manager:
-		class:     ./App/Newsletter/NewsletterManager
-		arguments: ['@?app.mailer']
+        class: './App/Newsletter/NewsletterManager'
+        arguments: ['@?app.mailer']
 ```
 
 In YAML or JSON, the special @? syntax tells the service container that the dependency is optional. Of course, the NewsletterManager must also be rewritten by adding a constructor method:
@@ -38,7 +38,7 @@ class NewsletterManager {
 ```yaml
 services:
     app.newsletter_manager:
-        class:     ./App/Newsletter/NewsletterManager
+        class: ./App/Newsletter/NewsletterManager
         calls:
             - [setMailer, ['@?app.mailer']]
 ```
