@@ -30,7 +30,7 @@ loader.load('/path/to/file.js')
 
 You can now set up the newsletter_manager and mailer services using config files:
 
-######YAML
+###### YAML
 ```yaml
 services:
     mailer:
@@ -43,7 +43,7 @@ services:
             - { method: 'setMailer', arguments: ['@mailer'] }
 ```
 
-######JSON
+###### JSON
 ```json
 {
   "services": {
@@ -65,7 +65,7 @@ services:
 }
 ```
 
-######JS
+###### JS
 ```js
 module.exports = {
     services: {
