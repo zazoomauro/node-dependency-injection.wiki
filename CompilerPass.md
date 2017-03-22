@@ -23,7 +23,10 @@ import {ContainerBuilder, JsFileLoader} from 'node-dependency-injection'
 
 let container = new ContainerBuilder()
 container.addCompilerPass(new CustomPass())
+container.compile()
 ```
+
+#### You must compile the container in order to use your compiler pass
 
 ### Controlling the pass ordering
 
@@ -40,12 +43,8 @@ For example, to run your custom pass after the default removal passes have been 
 import {PassConfig} from 'node-dependency-injection'
 
 container.addCompilerPass(new CustomPass(), PassConfig.TYPE_OPTIMIZE)
+container.compile()
 ```
 
 The default pass config type is `PassConfig.TYPE_BEFORE_OPTIMIZATION`.
 `PassConfig.TYPE_OPTIMIZE ` will override the actual container optimization on compile
-
-container.compile()
-```
-
-#### You must compile the container in order to use your compiler pass
