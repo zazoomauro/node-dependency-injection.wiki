@@ -182,3 +182,39 @@ definition.addMethodCall('setMailer', [new Reference('app.mailer')])
 
 container.setDefinition('app.newsletter_manager', definition)
 ```
+
+### Property Injection
+
+Another possibility is just setting public fields of the class directly:
+
+```js
+class NewsletterManager {
+     /**
+      * @param {Mailer} mailer
+      */
+     set mailer (value) {
+          this._mailer = value
+     }
+}
+```
+
+###### YAML
+```yaml
+services:
+     # ...
+
+     app.newsletter_manager:
+         class: ./App/Mail/NewsletterManager
+         properties:
+             mailer: '@mailer'
+```
+
+###### JS
+```js
+import {Definition, Reference} from 'node-dependency-injection'
+
+// ...
+
+definition = new Definition(NewsletterManager)
+definition.addProperty('mailer', new Reference('mailer'))
+```
