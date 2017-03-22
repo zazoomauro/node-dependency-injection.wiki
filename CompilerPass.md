@@ -44,3 +44,8 @@ container.addCompilerPass(new CustomPass(), PassConfig.TYPE_OPTIMIZE)
 
 The default pass config type is `PassConfig.TYPE_BEFORE_OPTIMIZATION`.
 `PassConfig.TYPE_OPTIMIZE ` will override the actual container optimization on compile
+
+container.compile()
+```
+
+#### You must compile the container in order to use your compiler pass

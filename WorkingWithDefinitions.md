@@ -42,6 +42,42 @@ If the service you are working with uses setter injection then you can manipulat
 definition.addMethodCall('setLogger', [new Reference('logger')]);
 ```
 
+### Service as private
+
+```js
+definition.public = false
+```
+
+### Get service instance as factory
+
+```js
+definition.setFactory(SomeManager, 'getFactory')
+```
+
+### Set service as deprecated
+
+```js
+definition.deprecated = 'Example of message deprecation'
+```
+
+### Set service as lazy
+
+```js
+definition.lazy = true
+```
+
+### Add tag to service
+
+```js
+definition.addTag('tag_name')
+```
+
+### Add property to service
+
+```js
+definition.addProperty('property_name', new Reference('app.some_manager'))
+```
+
 ### Container definition methods
 
 * **findTaggedServiceIds**(**string** _tagName_): **Map** `get a list of tagged services Definitions`
