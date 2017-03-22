@@ -34,6 +34,14 @@ let definition = new Definition(SomeClass, [
 container.setDefinition('some_manager', definition)
 ```
 
+### Method Calls
+
+If the service you are working with uses setter injection then you can manipulate any method calls in the definitions as well:
+
+```js
+definition.addMethodCall('setLogger', [new Reference('logger')]);
+```
+
 ### Container definition methods
 
 * **findTaggedServiceIds**(**string** _tagName_): **Map** `get a list of tagged services Definitions`
