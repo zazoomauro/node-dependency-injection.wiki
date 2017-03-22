@@ -23,4 +23,8 @@ import {ContainerBuilder, JsFileLoader} from 'node-dependency-injection'
 
 let container = new ContainerBuilder()
 container.addCompilerPass(new CustomPass())
+
+container.compile()
 ```
+
+#### You must compile the container in order to use your compiler pass
