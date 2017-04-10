@@ -36,6 +36,9 @@ You can use the following constants to determine when your pass is executed:
 
 - `PassConfig.TYPE_BEFORE_OPTIMIZATION`
 - `PassConfig.TYPE_OPTIMIZE`
+- `PassConfig.TYPE_BEFORE_REMOVING`
+- `PassConfig.TYPE_REMOVE`
+- `PassConfig.TYPE_AFTER_REMOVING`
 
 For example, to run your custom pass after the default removal passes have been run, use:
 
@@ -46,5 +49,5 @@ container.addCompilerPass(new CustomPass(), PassConfig.TYPE_OPTIMIZE)
 container.compile()
 ```
 
-The default pass config type is `PassConfig.TYPE_BEFORE_OPTIMIZATION`.
-`PassConfig.TYPE_OPTIMIZE ` will override the actual container optimization on compile
+`PassConfig.TYPE_OPTIMIZE ` will override the default container optimization on compile
+`PassConfig.TYPE_REMOVE` will override the default remove container optimization on compile
