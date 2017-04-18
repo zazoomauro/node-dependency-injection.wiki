@@ -49,5 +49,15 @@ container.addCompilerPass(new CustomPass(), PassConfig.TYPE_OPTIMIZE)
 container.compile()
 ```
 
+`PassConfig.TYPE_BEFORE_OPTIMIZATION` is the default pass config type.
 `PassConfig.TYPE_OPTIMIZE ` will override the default container optimization on compile
 `PassConfig.TYPE_REMOVE` will override the default remove container optimization on compile
+
+You can also control the order in which compiler passes are run for each compilation phase. Use the optional third argument of addCompilerPass() to set the priority as an integer number. The default priority is 0 and the higher its value, the earlier it's executed:
+
+```js
+// ...
+// FirstPass is executed after SecondPass because its priority is lower
+container.addCompilerPass(new FirstPass(), PassConfig::TYPE_AFTER_REMOVING, 10)
+container.addCompilerPass(new SecondPass(), PassConfig::TYPE_AFTER_REMOVING, 30)
+```
