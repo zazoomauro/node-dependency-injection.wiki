@@ -25,3 +25,7 @@
 **[Lazy Service](LazyService)**
 
 **[Deprecating Services](Deprecated)**
+
+**[How to Decorate Services](Decorate)**
+
+**[How to Inject Instances into the Container](Synthetic)**
