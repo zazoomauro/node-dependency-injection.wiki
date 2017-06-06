@@ -1,5 +1,4 @@
-Parameters
-----------
+## Parameters
 
 Use the parameters section of a config file to set parameters:
 
@@ -8,7 +7,7 @@ parameters:
     mailer.transport: sendmail
 ```
 
-You can refer to parameters elsewhere in any config file by surrounding them with percent (%) signs, e.g. %mailer.transport%.
+You can refer to parameters elsewhere in any config file by surrounding them with percent (`%`) signs, e.g. `%mailer.transport%`.
 
 ```yaml
 parameters:
@@ -20,8 +19,7 @@ services:
         arguments: ['%mailer.transport%']
 ```
 
-Getting and Setting Container Parameters in JavaScript
----
+### Getting and Setting Container Parameters in JavaScript
 
 Working with container parameters is straightforward using the container's accessor methods for parameters:
 
@@ -39,11 +37,11 @@ let mailerTransport = container.getParameter('mailer.transport')
 container.setParameter('mailer.transport', 'sendmail')
 ```
 
-Array Parameters
----
+### Array Parameters
 
 Parameters do not need to be flat strings, they can also contain array values.
 For example
+
 ```yaml
 parameters:
     my_mailer.gateways: [mail1, mail2, mail3]
@@ -55,4 +53,18 @@ parameters:
         fr:
             - fr
             - en
+```
+
+### Object Parameters
+
+Parameters can also be complex like objects.
+
+For Example
+
+###### YAML
+```yaml
+parameters:
+	complex_parameter:
+		foo: bar
+		bar: foo
 ```

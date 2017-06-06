@@ -29,3 +29,5 @@
 **[How to Decorate Services](Decorate)**
 
 **[How to Inject Instances into the Container](Synthetic)**
+
+**[Logging](Logging)**
