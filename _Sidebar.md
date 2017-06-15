@@ -30,4 +30,6 @@
 
 **[How to Inject Instances into the Container](Synthetic)**
 
+**[How to Define Non Shared Services](Shared)**
+
 **[Logging](Logging)**
