@@ -32,4 +32,6 @@
 
 **[How to Define Non Shared Services](Shared)**
 
+**[How to Manage Common Dependencies with Parent Services](Abstract)**
+
 **[Logging](Logging)**
