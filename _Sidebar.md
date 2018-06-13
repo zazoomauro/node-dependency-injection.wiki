@@ -1,6 +1,4 @@
-**[Installation](Home)**
-
-**[Command line interface](CommandLineInterface)**
+**[Installation](GettingStarted)**
 
 **[Configuration files](ConfigurationFiles)** 
 
