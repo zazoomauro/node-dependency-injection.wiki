@@ -35,3 +35,5 @@
 **[How to Manage Common Dependencies with Parent Services](Abstract)**
 
 **[Logging](Logging)**
+
+**[Container as Service](ContainerBuilderAsReference)**
