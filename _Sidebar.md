@@ -1,6 +1,8 @@
 **[Installation](GettingStarted)**
 
-**[Configuration files](ConfigurationFiles)** 
+**[Configuration files](ConfigurationFiles)**
+
+**[Custom relative service directory](CustomRelativeServiceDirectory)**
 
 **[Imports](Imports)**
 
