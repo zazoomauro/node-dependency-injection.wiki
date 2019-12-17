@@ -10,6 +10,8 @@
 
 **[Compiler Pass](CompilerPass)**
 
+**[Named exports and multiple class exports](NamedMultiple)**
+
 **[Working with definitions](WorkingWithDefinitions)**
 
 **[Using a Factory to Create Services](Factory)**
