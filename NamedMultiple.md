@@ -17,8 +17,8 @@ Then your configuration YAML file will look like this in order to use namedServi
 
 ```yaml
 services:
-	named:
-	    class: ./../NamedService
+  named:
+    class: ./../NamedService
 ```
 
 ### Multiple class export
@@ -35,10 +35,10 @@ Then your configuration YAML file will look like this in order to use ClassOne a
 
 ```yaml
 services:
-  	one:
-    	class: ./../MultipleExports
-    	main: ClassOne
-  	two:
-    	class: ./../MultipleExports
-    	main: ClassTwo
+  one:
+    class: ./../MultipleExports
+    main: ClassOne
+  two:
+    class: ./../MultipleExports
+    main: ClassTwo
 ```
