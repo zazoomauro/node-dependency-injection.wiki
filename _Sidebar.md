@@ -43,3 +43,6 @@
 **[Logging](Logging)**
 
 **[Container as Service](ContainerBuilderAsReference)**
+
+**[Load service from package](Load-service-from-package-instead-of-project-file)**
+
