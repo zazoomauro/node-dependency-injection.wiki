@@ -1,5 +1,7 @@
 **[Installation](GettingStarted)**
 
+**[Autowire for TypeScript](Autowire)**
+
 **[Configuration files](ConfigurationFiles)**
 
 **[Custom relative service directory](CustomRelativeServiceDirectory)**
