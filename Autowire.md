@@ -3,7 +3,7 @@ Defining Services Dependencies Automatically (Autowiring)
 
 ### _Only available for TypeScript_
 
-Autowiring allows you to manage services in the container with minimal configuration. It reads the type-hints on your constructor (or other methods) and automatically passes the correct services to each method. Node Dependency Injection's autowiring is designed to be predictable: if it is not absolutely clear which dependency should be passed, you'll see an actionable exception.
+Autowiring allows you to manage services in the container with minimal configuration. It reads the type-hints on your constructor and automatically passes the correct services to each method. Node Dependency Injection's autowiring is designed to be predictable: if it is not absolutely clear which dependency should be passed, you'll see an actionable exception.
 
 > Thanks to compiled container, there is no runtime overhead for using autowiring.
 
