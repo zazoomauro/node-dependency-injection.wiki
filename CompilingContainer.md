@@ -13,7 +13,7 @@ let container = new ContainerBuilder()
 
 // ...
 
-container.compile()
+await container.compile()
 ```
 
 After compiling the container the same container will be frozen and you cannot register more services.

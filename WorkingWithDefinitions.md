@@ -80,10 +80,10 @@ definition.addProperty('property_name', new Reference('app.some_manager'))
 
 ### Container definition methods
 
-* **findTaggedServiceIds**(**string** _tagName_): **Map** `get a list of tagged services Definitions`
+* **findTaggedServiceIds**(**string** _tagName_): **Iterable<Definition>** `get a list of tagged services Definitions`
 * **hasDefinition**(**string** _serviceName_): **boolean** `find out if there is an serviceName definition`
 * **has**(**string** _serviceName_): **boolean** `find out if there is an serviceName definition or alias`
 * **getDefinition**(**string** _serviceName_): **Definition** `get the serviceName definition`
-* **findDefinition**(**string** _serviceName_): **Definition** `get the definition with the serviceName ID or alias`
+* **findDefinition**(**string** _serviceName_): **Promise<Definition>** `get the definition with the serviceName ID or alias`
 * **setDefinition**(**Definition** _definition_): **Definition** `sets a definition to register in to the container`
 * **removeDefinition**(**string** _serviceName_): **boolean** `removes an already set definition`

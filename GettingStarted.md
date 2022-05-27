@@ -133,6 +133,69 @@ let container = new ContainerBuilder()
 let newsletterManager = container.get('newsletter_manager')
 ```
 
+### Autowire for TypeScript
+
+```ts
+import {ContainerBuilder, Autowire} from 'node-dependency-injection'
+
+const container = new ContainerBuilder(
+  false, 
+  '/path/to/src'
+)
+const autowire = new Autowire(container)
+await autowire.process()
+
+```
+
+or from yaml-json-js configuration
+
+```yaml
+# /path/to/services.yml
+services:
+  _defaults:
+    autowire: true
+    rootDir:  "/path/to/src"
+```
+
+You can also get a service from a class definition
+
+```ts
+import SomeService from '@src/service/SomeService'
+
+container.get(SomeService)
+```
+
+If you are transpiling your Typescript may you need to dump the some kind of service configuration file.
+
+```ts
+import {ContainerBuilder, Autowire, ServiceFile} from 'node-dependency-injection'
+
+const container = new ContainerBuilder(
+  false, 
+  '/path/to/src'
+)
+const autowire = new Autowire(container)
+autowire.serviceFile = new ServiceFile('/some/path/to/dist/services.yaml')
+await autowire.process()
+
+```
+
+My proposal for load configuration file in a production environment with transpiling/babel compilation:
+
+```ts
+if (process.env.NODE_ENV === 'dev') {
+  this._container = new ContainerBuilder(false, '/src');
+  this._autowire = new Autowire(this._container);
+  this._autowire.serviceFile = new ServiceFile('/some/path/to/dist/services.yaml');
+  await this._autowire.process();
+} else {
+  this._container = new ContainerBuilder(false, '/dist');
+  this._loader = new YamlFileLoader(this._container);
+  await this._loader.load('/some/path/to/dist/services.yaml');
+}
+await this._container.compile();
+```
+
 ### Optional Dependencies: Setter Injection
 
 Injecting dependencies into the constructor in this manner is an excellent way of ensuring that the dependency is available to use. If you have optional dependencies for a class, then "setter injection" may be a better option. This means injecting the dependency using a method call rather than through the constructor. The class would look like this:

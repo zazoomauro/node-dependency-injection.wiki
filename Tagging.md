@@ -69,7 +69,7 @@ class RepositoryPass {
     /**
      * @param {ContainerBuilder} container
      */
-    process (container) {
+    async process (container) {
        let taggedServices = container.findTaggedServiceIds('repository')
        
        for (let [id, definition] of taggedServices) {
@@ -121,7 +121,7 @@ class ListenerPass {
     process (container) {
        let taggedServices = container.findTaggedServiceIds('listener')
        
-       for (let definition of taggedServices.values()) {
+       for (let definition of taggedServices) {
          for (let tag of definition.tags) {
            definition.addMethodCall(tag.attributes.get('event'))
          }

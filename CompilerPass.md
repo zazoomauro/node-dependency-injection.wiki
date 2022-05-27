@@ -10,7 +10,7 @@ class CustomPass {
     /**
      * @param {ContainerBuilder} container
      */
-    process (container) {
+    async process (container) {
        // ... do something during the compilation
     }
 }
@@ -23,7 +23,7 @@ import {ContainerBuilder, JsFileLoader} from 'node-dependency-injection'
 
 let container = new ContainerBuilder()
 container.addCompilerPass(new CustomPass())
-container.compile()
+await container.compile()
 ```
 
 #### You must compile the container in order to use your compiler pass
@@ -46,7 +46,7 @@ For example, to run your custom pass after the default removal passes have been 
 import {PassConfig} from 'node-dependency-injection'
 
 container.addCompilerPass(new CustomPass(), PassConfig.TYPE_OPTIMIZE)
-container.compile()
+await container.compile()
 ```
 
 `PassConfig.TYPE_BEFORE_OPTIMIZATION` is the default pass config type.
