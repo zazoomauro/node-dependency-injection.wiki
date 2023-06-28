@@ -13,7 +13,7 @@ services:
 
 ###### JS
 ```js
-let definition = container->register('app.synthetic_service')
+let definition = container.register('app.synthetic_service')
 definition.synthetic = true
 ```
 
