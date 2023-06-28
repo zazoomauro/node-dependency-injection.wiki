@@ -88,3 +88,32 @@ services:
           method: createNewsletterManager
         arguments: ['@templating']
 ```
+
+### Using Main to the Factory Method
+
+If you need to have multiple classes in the same factory file you can use the main attribute:
+
+```yaml
+services:
+    # ...
+
+    app.newsletter_manager:
+        factory:
+          class: './App/Email/NewsletterManager'
+          method: createNewsletterManager
+          main: NewsletterManagerFactory
+```
+
+```js
+export class NewsletterManager {}
+
+export class NewsletterManagerFactory {
+    static createNewsletterManager() {
+        let newsletterManager = new NewsletterManager()
+
+        // ...
+
+        return newsletterManager
+    }
+}
+```
