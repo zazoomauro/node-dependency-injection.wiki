@@ -1,1 +1,1 @@
-Copyright © 2018-2019 Mauro Gadaleta
+Copyright © 2023 Mauro Gadaleta
