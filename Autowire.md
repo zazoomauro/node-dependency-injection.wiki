@@ -7,6 +7,8 @@ Autowiring allows you to manage services in the container with minimal configura
 
 > Thanks to compiled container, there is no runtime overhead for using autowiring.
 
+> At the moment, Autowiring only works with private constructor properties.
+
 ## An Autowiring Example
 
 Start by creating a Base64 transformer class:
