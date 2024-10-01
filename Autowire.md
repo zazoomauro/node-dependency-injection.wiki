@@ -1,29 +1,28 @@
-Defining Services Dependencies Automatically (Autowiring)
----------------
+# Defining Services Dependencies Automatically (Autowiring)
 
 ### _Only available for TypeScript_
 
-Autowiring allows you to manage services in the container with minimal configuration. It reads the type-hints on your constructor and automatically passes the correct services to each method. Node Dependency Injection's autowiring is designed to be predictable: if it is not absolutely clear which dependency should be passed, you'll see an actionable exception.
+Autowiring simplifies the process of managing service dependencies within the container by minimizing configuration. It leverages TypeScript's type annotations to automatically inject the appropriate services into class constructors. Node Dependency Injection's autowiring feature is designed for predictability: if the system cannot clearly determine which dependency to inject, it raises an actionable exception to guide you.
 
-> Thanks to compiled container, there is no runtime overhead for using autowiring.
+> By utilizing a compiled container, autowiring introduces no runtime performance overhead.
 
-> :warning: At the moment, Autowiring only works with private constructor properties.
+> :warning: Currently, autowiring only supports private constructor properties.
 
-## An Autowiring Example
+## Example: Autowiring in Action
 
-Start by creating a Base64 transformer class:
+Let's start by creating a class to perform Base64 transformations:
 
 ```ts
 export default class Base64Transformer
 {
     public transform(value: string): string
     {
-        return new Buffer(value).toString('base64');
+        return Buffer.from(value).toString('base64');
     }
 }
 ```
 
-And now a Some client using this transformer:
+Now, create a client class that uses this transformer:
 
 ```ts
 export default class SomeClient
@@ -34,31 +33,29 @@ export default class SomeClient
 
     async execute(value: string): Promise<void>
     {
-        const transformedString = this.transformer.transform(value)
-        …
+        const transformedString = this.transformer.transform(value);
+        // Further logic...
     }
 }
 ```
 
-If you're using the default services.yaml configuration, both classes are automatically registered as services and configured to be autowired. This means you can use them immediately without any configuration.
+If you're using the default `services.yaml` configuration, both `Base64Transformer` and `SomeClient` are automatically registered as services, ready for autowiring. This means you can use them without any additional configuration.
 
-However, to understand autowiring better, the following examples explicitly configure both services:
+To understand the configuration behind this, here's how you could explicitly set it up:
 
 ```yaml
 # config/services.yaml
 services:
     _defaults:
         autowire: true
-        rootDir: ../src # that is from the file path
-
+        rootDir: ../src  # Set this relative to your file path
 ```
 
-## Working with Interfaces
+## Autowiring with Interfaces
 
-You might also find yourself type-hinting abstractions (e.g. interfaces) instead of concrete classes as it replaces your dependencies with other objects.
+When you need to type-hint interfaces instead of concrete classes, autowiring still works seamlessly. This is useful when you want to decouple your code by programming to abstractions.
 
-To follow this best practice, suppose you decide to create a TransformerInterface:
-
+For example, let's define an interface for the transformer:
 
 ```ts
 export default interface Transformer
@@ -67,19 +64,19 @@ export default interface Transformer
 }
 ```
 
-Then, you update Base64Transformer to implement it:
+Next, update `Base64Transformer` to implement the `Transformer` interface:
 
 ```ts
 export default class Base64Transformer implements Transformer
 {
     transform(value: string): string
     {
-        return new Buffer(value).toString('base64');
+        return Buffer.from(value).toString('base64');
     }
 }
 ```
 
-Now that you have an interface, you should use this as your type-hint:
+Now, modify `SomeClient` to depend on the interface instead of the concrete class:
 
 ```ts
 export default class SomeClient
@@ -90,30 +87,58 @@ export default class SomeClient
 
     async execute(value: string): Promise<void>
     {
-        const transformedString = this.transformer.transform(value)
-        …
+        const transformedString = this.transformer.transform(value);
+        // Further logic...
     }
 }
 ```
 
-## Dump a service file from Autowire
+This allows for more flexibility, enabling you to swap out implementations of `Transformer` without changing the client.
 
-If you are transpiling your Typescript may you need to dump the some kind of service configuration file.
+## Overriding Arguments with Autowiring
 
-```ts
-import {ContainerBuilder, Autowire, ServiceFile} from 'node-dependency-injection'
+Sometimes, you may want to override certain arguments when autowiring services. You can achieve this through the service definition in `services.yaml`:
 
-const container = new ContainerBuilder(
-  false, 
-  '/path/to/src'
-)
-const autowire = new Autowire(container)
-autowire.serviceFile = new ServiceFile('/some/path/to/dist/services.yaml')
-await autowire.process()
+```yaml
+services:
+    _defaults:
+        autowire: true
+        rootDir: ../src
 
+    App.FooBarAutowireOverride:
+        class: './FooBarAutowireOverride'
+        override_arguments:
+            - '@CiAdapter'
+            - '@SomeService'
+            - '@AnotherService'
+
+    App.AnotherFooBarAutowireOverride:
+        class: './AnotherFooBarAutowireOverride'
+        override_arguments:
+            - '@BarAdapter'
+            - '@SomeService'
+            - '@AnotherService'
 ```
 
-My proposal for load configuration file in a production environment with transpiling/babel compilation:
+In this case, the `override_arguments` directive specifies which services to inject, allowing you to replace dependencies selectively.
+
+## Dumping a Service File from Autowiring
+
+When transpiling TypeScript, you may need to dump a service configuration file, which can be loaded in a production environment. Here's an example of how to do this:
+
+```ts
+import { ContainerBuilder, Autowire, ServiceFile } from 'node-dependency-injection';
+
+const container = new ContainerBuilder(false, '/path/to/src');
+const autowire = new Autowire(container);
+autowire.serviceFile = new ServiceFile('/some/path/to/dist/services.yaml');
+await autowire.process();
+await container.compile();
+```
+
+### Loading the Configuration in Production
+
+To handle different environments, like development vs. production, here's a suggestion for loading the correct configuration file:
 
 ```ts
 if (process.env.NODE_ENV === 'dev') {
@@ -129,17 +154,19 @@ if (process.env.NODE_ENV === 'dev') {
 await this._container.compile();
 ```
 
-## Exclude folders from root directory
+This setup ensures that in production, the container loads from the transpiled `dist` folder, while in development, it uses the source directory.
 
-You can also exclude some specific folder from your root directory
+## Excluding Folders from the Root Directory
+
+In some cases, you might want to exclude specific folders from autowiring. Here's how you can configure that:
 
 ```yaml
 # /path/to/services.yml
 services:
   _defaults:
     autowire: true
-    rootDir:  "../path/to/src"
+    rootDir: "../path/to/src"
     exclude: ["ToExclude"]
 ```
 
-So, in that case, `../path/to/src/ToExclude` will be automatically excluded from container.
+In this example, the folder `../path/to/src/ToExclude` is excluded from the container, preventing it from being scanned for services.
