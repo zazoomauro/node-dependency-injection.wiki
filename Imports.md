@@ -42,3 +42,14 @@ module.exports = {
   ]
 }
 ```
+
+###### XML
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<container>
+    <imports>
+        <import resource="services/mailer.xml"/>
+        <import resource="services/another.xml"/>
+    </imports>
+</container>
+```

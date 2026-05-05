@@ -8,6 +8,8 @@
 
 **[Configuration files](ConfigurationFiles)**
 
+**[XML Configuration](XmlConfiguration)**
+
 **[Custom relative service directory](CustomRelativeServiceDirectory)**
 
 **[Imports](Imports)**
