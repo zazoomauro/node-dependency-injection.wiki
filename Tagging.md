@@ -118,10 +118,10 @@ class ListenerPass {
     /**
      * @param {ContainerBuilder} container
      */
-    process (container) {
+    async process (container) {
        let taggedServices = container.findTaggedServiceIds('listener')
        
-       for (let definition of taggedServices) {
+       for (let [id, definition] of taggedServices) {
          for (let tag of definition.tags) {
            definition.addMethodCall(tag.attributes.get('event'))
          }
@@ -154,3 +154,41 @@ services:
     tags:
       - { name: repository }
 ```
+
+###### JS
+
+```js
+import {ContainerBuilder, Definition, TagReference} from 'node-dependency-injection'
+import RepositoryManager from './../RepositoryManager'
+import RepositoryFoo from './../RepositoryFoo'
+import RepositoryBar from './../RepositoryBar'
+
+let container = new ContainerBuilder()
+
+container
+  .register('repository_manager', RepositoryManager)
+  .addArgument(new TagReference('repository'))
+
+container
+  .register('repository_foo', RepositoryFoo)
+  .addTag('repository')
+
+container
+  .register('repository_bar', RepositoryBar)
+  .addTag('repository')
+```
+
+## TagReference class
+
+`TagReference` is a special reference that, when used as a constructor argument, tells the container to inject **all services tagged with a given name** as an array.
+
+This is the programmatic equivalent of the `"!tagged <tagName>"` YAML syntax.
+
+```js
+import {TagReference} from 'node-dependency-injection'
+
+// Inject all services tagged 'repository' into the first argument
+definition.addArgument(new TagReference('repository'))
+```
+
+The container will resolve the `TagReference` at compile time and pass an array of all matching service instances to the constructor.

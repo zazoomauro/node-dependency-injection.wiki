@@ -19,7 +19,7 @@ And then use it in your foo class
 ```js
 class Foo {
   constructor (nodeEnv) {
-    this._env = env
+    this._env = nodeEnv
   }
 
   get env () {

@@ -21,6 +21,28 @@ services:
     class: ./../NamedService
 ```
 
+###### JSON
+
+```json
+{
+  "services": {
+    "named": {
+      "class": "./../NamedService"
+    }
+  }
+}
+```
+
+###### JS
+
+```js
+import {ContainerBuilder} from 'node-dependency-injection'
+import {NamedService} from './../NamedService'
+
+let container = new ContainerBuilder()
+container.register('named', NamedService)
+```
+
 ### Multiple class export
 
 Imagine your MultipleExports.js class file like this
@@ -41,4 +63,32 @@ services:
   two:
     class: ./../MultipleExports
     main: ClassTwo
+```
+
+###### JSON
+
+```json
+{
+  "services": {
+    "one": {
+      "class": "./../MultipleExports",
+      "main": "ClassOne"
+    },
+    "two": {
+      "class": "./../MultipleExports",
+      "main": "ClassTwo"
+    }
+  }
+}
+```
+
+###### JS
+
+```js
+import {ContainerBuilder} from 'node-dependency-injection'
+import {ClassOne, ClassTwo} from './../MultipleExports'
+
+let container = new ContainerBuilder()
+container.register('one', ClassOne)
+container.register('two', ClassTwo)
 ```

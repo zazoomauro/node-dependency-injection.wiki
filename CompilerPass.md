@@ -58,6 +58,6 @@ You can also control the order in which compiler passes are run for each compila
 ```js
 // ...
 // FirstPass is executed after SecondPass because its priority is lower
-container.addCompilerPass(new FirstPass(), PassConfig::TYPE_AFTER_REMOVING, 10)
-container.addCompilerPass(new SecondPass(), PassConfig::TYPE_AFTER_REMOVING, 30)
+container.addCompilerPass(new FirstPass(), PassConfig.TYPE_AFTER_REMOVING, 10)
+container.addCompilerPass(new SecondPass(), PassConfig.TYPE_AFTER_REMOVING, 30)
 ```

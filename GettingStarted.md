@@ -204,7 +204,7 @@ Injecting dependencies into the constructor in this manner is an excellent way o
 import Mailer from './Mailer'
 
 class NewsletterManager {
-  constructor {
+  constructor () {
     this._mailer = null
   }
 
@@ -235,7 +235,7 @@ services:
 
 ###### JS
 ```js
-import {Reference, Definition} from 'node-dependency-inection'
+import {Reference, Definition} from 'node-dependency-injection'
 import NewsletterManager from './Service/NewsletterManager'
 
 // ...

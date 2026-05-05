@@ -1,0 +1,99 @@
+CLI Tools
+---------
+
+`node-dependency-injection` ships with a command-line interface that helps you create and validate configuration files, and inspect service definitions.
+
+After installing the package, the `ndi` binary is available:
+
+```sh
+npx ndi --help
+```
+
+---
+
+### `ndi config:create`
+
+Creates an empty configuration file in the given directory.
+
+```sh
+ndi config:create [options] <path>
+```
+
+**Options**
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `-n, --name <name>` | `services` | Name of the output file (without extension) |
+| `-f, --format <format>` | `yaml` | Format of the output file (`yaml`, `json`, `js`) |
+
+**Examples**
+
+```sh
+# Create services.yaml in the current directory
+ndi config:create .
+
+# Create a JSON file named container in src/
+ndi config:create --name=container --format=json src/
+
+# Create a JS file
+ndi config:create --format=js ./config
+```
+
+---
+
+### `ndi config:check`
+
+Validates a configuration file and reports any errors. Supports `.yaml`, `.json` and `.js` formats — the format is detected automatically from the file extension.
+
+```sh
+ndi config:check <path>
+```
+
+**Examples**
+
+```sh
+# Check a YAML configuration file
+ndi config:check ./config/services.yaml
+
+# Check a JSON configuration file
+ndi config:check ./config/services.json
+
+# Check a JS configuration file
+ndi config:check ./config/services.js
+```
+
+On success the command exits with code `0`. On failure it prints the error message and exits with code `1`.
+
+---
+
+### `ndi container:service`
+
+Displays detailed information about a specific service registered in a configuration file.
+
+```sh
+ndi container:service <path> <service>
+```
+
+**Arguments**
+
+| Argument | Description |
+|----------|-------------|
+| `path` | Path to the configuration file (YAML, JSON or JS) |
+| `service` | Service ID to inspect |
+
+**Example**
+
+```sh
+ndi container:service ./config/services.yaml app.mailer
+```
+
+The output is a table showing:
+
+- **Key** — the service ID
+- **Class Name** — the class used to instantiate the service
+- **Arguments** — constructor arguments and their types/IDs
+- **Public** — whether the service is publicly accessible
+- **Calls** — configured method calls (setter injection)
+- **Tags** — tags attached to the service
+- **Properties** — injected properties
+- **Laziness** — whether the service is lazy

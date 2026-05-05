@@ -1,5 +1,7 @@
 **[Installation](GettingStarted)**
 
+**[CLI Tools](CLI)**
+
 **[Autowire for TypeScript](Autowire)**
 
 **[Configuration files](ConfigurationFiles)**
