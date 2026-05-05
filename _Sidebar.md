@@ -4,6 +4,8 @@
 
 **[Autowire for TypeScript](Autowire)**
 
+**[Binding Arguments](Bind)**
+
 **[Configuration files](ConfigurationFiles)**
 
 **[Custom relative service directory](CustomRelativeServiceDirectory)**
