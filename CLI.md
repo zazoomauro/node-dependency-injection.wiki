@@ -97,3 +97,38 @@ The output is a table showing:
 - **Tags** — tags attached to the service
 - **Properties** — injected properties
 - **Laziness** — whether the service is lazy
+
+---
+
+### `ndi container:validate`
+
+Validates container configuration and dependency graph with a detailed report.
+
+```sh
+ndi container:validate [options] <path>
+```
+
+**Options**
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--format <format>` | `text` | Output format (`text`, `json`) |
+| `--strict` | `false` | Exit with code `1` when warnings are present |
+
+**Examples**
+
+```sh
+# Human-readable report
+ndi container:validate ./config/services.yaml
+
+# JSON output for CI pipelines
+ndi container:validate --format=json ./config/services.yaml
+
+# Fail on warnings too
+ndi container:validate --strict ./config/services.yaml
+```
+
+Exit codes:
+
+- `0`: no validation errors (and no warnings when `--strict` is enabled)
+- `1`: validation errors found, or warnings with `--strict`

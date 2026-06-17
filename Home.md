@@ -60,3 +60,8 @@ let container = new ContainerBuilder()
 
 let mailer = container.get('mailer');
 ```
+
+## Related guides
+
+- [Compiling container](CompilingContainer)
+- [Container validation](ContainerValidation)

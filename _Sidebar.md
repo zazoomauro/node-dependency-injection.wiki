@@ -16,6 +16,8 @@
 
 **[Compiling container](CompilingContainer)**
 
+**[Container validation](ContainerValidation)**
+
 **[Compiler Pass](CompilerPass)**
 
 **[Named exports and multiple class exports](NamedMultiple)**
