@@ -4,6 +4,8 @@
 
 **[Autowire for TypeScript](Autowire)**
 
+**[Keyed Services](KeyedServices)**
+
 **[Binding Arguments](Bind)**
 
 **[Configuration files](ConfigurationFiles)**

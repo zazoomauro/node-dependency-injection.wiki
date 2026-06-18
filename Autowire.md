@@ -156,6 +156,34 @@ await this._container.compile();
 
 This setup ensures that in production, the container loads from the transpiled `dist` folder, while in development, it uses the source directory.
 
+## Autowiring Keyed Services
+
+To inject a keyed service (or a full keyed group) into a typed constructor parameter, register a **bind** whose name matches the parameter name. Named binds take priority over type-based resolution.
+
+```typescript
+export default class CheckoutService {
+  constructor(private readonly payment: IPaymentService) {}
+}
+
+export default class PaymentRouter {
+  constructor(private readonly payments: Map<string, IPaymentService>) {}
+}
+```
+
+```js
+container.registerKeyed('payment', 'stripe', StripePaymentService)
+container.registerKeyed('payment', 'paypal', PaypalPaymentService)
+
+container.addBind('payment',  new KeyedReference('payment', 'stripe'))
+container.addBind('payments', new KeyedGroupReference('payment'))
+
+const autowire = new Autowire(container)
+await autowire.process()
+await container.compile()
+```
+
+See [Keyed Services](KeyedServices) for the full API reference.
+
 ## Excluding Folders from the Root Directory
 
 In some cases, you might want to exclude specific folders from autowiring. Here's how you can configure that:
