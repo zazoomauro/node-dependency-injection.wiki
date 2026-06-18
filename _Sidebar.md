@@ -44,6 +44,8 @@
 
 **[Deprecating Services](Deprecated)**
 
+**[Conditional Services](ConditionalServices)**
+
 **[How to Decorate Services](Decorate)**
 
 **[How to Inject Instances into the Container](Synthetic)**
@@ -57,4 +59,3 @@
 **[Container as Service](ContainerBuilderAsReference)**
 
 **[Load service from package](Load-service-from-package-instead-of-project-file)**
-
