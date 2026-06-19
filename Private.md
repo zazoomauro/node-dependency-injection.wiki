@@ -1,4 +1,6 @@
-### Marking Services as Public / Private
+# Marking Services as Public / Private
+
+Control whether services can be fetched directly or only injected as dependencies.
 
 When defining services, you'll usually want to be able to access these definitions within your application code. These services are called public. This means that you can fetch it from the container using the get() method:
 

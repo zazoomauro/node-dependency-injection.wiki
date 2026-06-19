@@ -1,5 +1,6 @@
-Container Validation
---------------------
+# Container Validation
+
+Validate your dependency graph during compile time to catch wiring errors early.
 
 The container can validate service wiring before runtime to detect dependency graph issues early.
 

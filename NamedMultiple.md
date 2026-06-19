@@ -1,5 +1,6 @@
-Named exports 
-------------------------
+# Named exports
+
+Use named exports and multiple classes per file without default exports.
 
 In order to avoid `export default class {className}` every single time you create a class is possible to create a named export.
 Is also possible to use multiple classes in you single JS file.

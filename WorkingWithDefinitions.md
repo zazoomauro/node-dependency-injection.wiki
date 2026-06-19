@@ -1,5 +1,6 @@
-Working with definitions
-------------------------
+# Working with definitions
+
+Build and customize service definitions programmatically before compilation.
 
 You may sometimes want to use definitions to build your container or to modify the container behaviour, for example in compiler pass process methods.
 

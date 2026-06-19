@@ -1,4 +1,6 @@
-## Parameters
+# Parameters
+
+Define reusable configuration values and reference them across service files.
 
 Use the parameters section of a config file to set parameters:
 

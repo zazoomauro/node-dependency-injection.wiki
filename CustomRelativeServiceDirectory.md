@@ -1,5 +1,7 @@
 # Custom relative service directory
 
+Set a shared base path so service class references stay short and consistent.
+
 If all your application starts from the same source directory may will be easy
 for you to add a custom relative service directory
 

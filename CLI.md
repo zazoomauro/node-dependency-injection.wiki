@@ -1,5 +1,6 @@
-CLI Tools
----------
+# CLI Tools
+
+Generate config files, validate wiring, and inspect container definitions from the terminal.
 
 `node-dependency-injection` ships with a command-line interface that helps you create and validate configuration files, and inspect service definitions.
 

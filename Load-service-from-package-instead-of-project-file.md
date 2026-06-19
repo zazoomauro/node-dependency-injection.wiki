@@ -1,5 +1,6 @@
-Load service from package
--------------------------
+# Load service from package
+
+Register services from npm packages instead of local project files.
 
 You can load a service from an external package (npm, yarn, etc.) instead of a local project file. This is useful for wrapping Node.js built-in modules or third-party packages as container services.
 

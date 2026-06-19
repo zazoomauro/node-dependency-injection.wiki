@@ -1,5 +1,6 @@
-How to Decorate Services
-------------------------
+# How to Decorate Services
+
+Replace a service with a new implementation while preserving access to the original.
 
 This configuration replaces `app.mailer` with a new one, but keeps a reference of the old one as `app.decorating_mailer.inner`:
 

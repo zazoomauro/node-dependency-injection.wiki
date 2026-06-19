@@ -1,5 +1,6 @@
-Compiler Pass
----------------
+# Compiler Pass
+
+Run custom logic at specific phases of the container compilation process.
 
 Sometimes, you need to do more than one thing during compilation, want to use compiler passes without an extension 
 or you need to execute some code at another step in the compilation process. In these cases, you can create a new class 

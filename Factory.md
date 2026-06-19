@@ -1,5 +1,7 @@
-Using a Factory to Create Services
------------------------------------
+# Using a Factory to Create Services
+
+Create services through factory methods when construction requires custom setup.
+
 Suppose you have a factory that configures and returns a new NewsletterManager object:
 
 ```js

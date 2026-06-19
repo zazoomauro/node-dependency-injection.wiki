@@ -1,5 +1,7 @@
 # How to Inject or use Container as Service
 
+Inject the container itself when a service needs runtime access to other services.
+
 You can use the container builder as reference if you need to use it around your application.
 
 ```js

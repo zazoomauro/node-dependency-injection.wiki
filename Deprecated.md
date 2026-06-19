@@ -1,5 +1,6 @@
-Deprecating Services
-----
+# Deprecating Services
+
+Mark old services as deprecated and emit warnings when they are used.
 
 Once you have decided to deprecate the use of a service (because it is outdated or you decided not to maintain it anymore), you can deprecate its definition:
 

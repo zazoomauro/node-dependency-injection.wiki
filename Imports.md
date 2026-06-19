@@ -1,5 +1,6 @@
-Imports
-------------
+# Imports
+
+Split large service configuration files and compose them from a root config.
 
 If your application ends up having many services, this file becomes huge and hard to maintain. To avoid this, you can split your service configuration into multiple service files:
 

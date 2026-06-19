@@ -1,5 +1,6 @@
-Tagging
--------
+# Tagging
+
+Label services by capability so they can be discovered and processed in groups.
 
 Services configured in your container can also be tagged. 
 In the service container, a tag implies that the service is meant to be used for a specific purpose.

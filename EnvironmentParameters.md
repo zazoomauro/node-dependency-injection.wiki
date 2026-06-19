@@ -1,4 +1,6 @@
-## Environment Parameters
+# Environment Parameters
+
+Inject environment variables into service arguments for dynamic runtime configuration.
 
 Using env vars to configure applications is a common practice to make your applications truly dynamic.
 

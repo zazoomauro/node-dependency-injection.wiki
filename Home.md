@@ -1,4 +1,19 @@
+# Node Dependency Injection
+
+Standardize and centralize object creation with a lightweight, configurable container.
+
 The Node Dependency Injection component allows you to standardize and centralize the way objects are constructed in your application.
+
+## Recommended learning path (priority order)
+
+1. [Installation](GettingStarted)
+2. [Configuration Files](ConfigurationFiles)
+3. [Parameters](Parameters)
+4. [Defining Services Dependencies Automatically (Autowiring)](Autowire)
+5. [Binding Arguments by Name](Bind)
+6. [Compiling the Container](CompilingContainer)
+7. [Container Validation](ContainerValidation)
+8. [Conditional Services](ConditionalServices)
 
 ## Basic usage
 

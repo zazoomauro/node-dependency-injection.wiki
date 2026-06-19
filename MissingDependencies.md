@@ -1,4 +1,6 @@
-### Ignoring Missing Dependencies
+# Ignoring Missing Dependencies
+
+Declare optional dependencies without breaking service creation.
 
 The behavior of ignoring missing dependencies is the same as the "null" behavior except when used within a method call, in which case the method call itself will be removed.
 

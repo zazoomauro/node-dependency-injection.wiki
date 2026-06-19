@@ -1,5 +1,6 @@
-XML Configuration
------------------
+# XML Configuration
+
+Define container imports, parameters, and services using XML files.
 
 XML is a supported configuration format alongside YAML, JSON and JS. Use `XmlFileLoader` to load `.xml` service configuration files.
 

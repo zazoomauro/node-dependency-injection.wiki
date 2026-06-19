@@ -1,5 +1,6 @@
-Setting up the Container with Configuration Files
--------------------------------------------------
+# Configuration Files
+
+Load and organize container definitions from YAML, JSON, JS, or XML files.
 
 ##### Loading a YAML config file:
 ```js

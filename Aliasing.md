@@ -1,5 +1,6 @@
-Aliasing
---------
+# Aliasing
+
+Create short, readable aliases for long or verbose service identifiers.
 
 You may sometimes want to use shortcuts to access some services. 
 

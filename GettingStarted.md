@@ -1,5 +1,6 @@
-Installation
-------------
+# Installation
+
+Install the package and register your first service in a few steps.
 
 ```sh
 npm install --save node-dependency-injection

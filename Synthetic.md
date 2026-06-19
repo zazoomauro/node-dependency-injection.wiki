@@ -1,5 +1,6 @@
-How to Inject Instances into the Container
---------------------------------
+# How to Inject Instances into the Container
+
+Register synthetic services when instances are created outside the container.
 
 In some applications, you may need to inject a class instance as service, instead of configuring the container to create a new instance.
 

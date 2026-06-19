@@ -2,6 +2,8 @@
 
 ### _Only available for TypeScript with Autowiring_
 
+Bind scalar constructor arguments by parameter name when type-based autowiring is not enough.
+
 When using [Autowire](Autowire), the container automatically resolves dependencies by type — injecting services by their class or interface type annotation. However, **scalar parameters** (such as `string`, `number`, or `boolean`) cannot be resolved by type alone, since there's no class to look up.
 
 Binding lets you map constructor parameter names to concrete values, so that scalar arguments are injected automatically alongside your service dependencies.

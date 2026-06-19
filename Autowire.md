@@ -2,6 +2,8 @@
 
 ### _Only available for TypeScript_
 
+Autowiring uses TypeScript type hints to resolve and inject service dependencies automatically.
+
 Autowiring simplifies the process of managing service dependencies within the container by minimizing configuration. It leverages TypeScript's type annotations to automatically inject the appropriate services into class constructors. Node Dependency Injection's autowiring feature is designed for predictability: if the system cannot clearly determine which dependency to inject, it raises an actionable exception to guide you.
 
 > By utilizing a compiled container, autowiring introduces no runtime performance overhead.

@@ -1,5 +1,7 @@
 # Conditional Services
 
+Register services only when environment or runtime conditions are satisfied.
+
 Services can be conditionally registered based on environment variables, the presence of other services, or any custom runtime logic. Conditions are evaluated at `compile()` time in two phases.
 
 ## JavaScript / TypeScript API

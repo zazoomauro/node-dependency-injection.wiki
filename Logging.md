@@ -1,5 +1,6 @@
-Logging dependency injection messages
--------------------------------------
+# Logging dependency injection messages
+
+Use your own logger implementation to control DI warnings and diagnostics.
 
 By default, we are using `console` to output some information messages like `deprecations`.
 

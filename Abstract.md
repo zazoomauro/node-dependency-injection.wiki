@@ -1,5 +1,7 @@
 # How to Manage Common Dependencies with Parent Services
 
+Use parent services to centralize repeated dependencies shared by related classes.
+
 As you add more functionality to your application, you may well start to have related classes that share some of the same dependencies. For example, you may have multiple repository classes which need entity manager service for example:
 
 ```js

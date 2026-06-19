@@ -1,5 +1,6 @@
-How to Define Non Shared Services
---------------------------------
+# How to Define Non Shared Services
+
+Choose between shared singleton services and new instances on each retrieval.
 
 In the service container, all services are shared by default. This means that each time you retrieve the service, you'll get the same instance. This is often the behaviour you want, but in some cases, you might want to always get a new instance.
 

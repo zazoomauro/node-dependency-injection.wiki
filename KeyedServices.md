@@ -1,4 +1,6 @@
-## Keyed Services
+# Keyed Services
+
+Group multiple implementations under a key and resolve the one you need.
 
 Keyed services let you register multiple implementations of the same interface under a named group, then retrieve a specific one by key — or inject the whole group as a `Map` — without writing any factory boilerplate.
 
