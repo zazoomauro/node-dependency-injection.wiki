@@ -53,6 +53,74 @@ services:
         rootDir: ../src  # Set this relative to your file path
 ```
 
+## Service ID Strategy
+
+> **Changed in v4.0.0** — Human-readable service IDs are now the default.
+
+In previous versions (3.x), Autowire used **base64-encoded absolute file paths** as service IDs. These IDs were machine-only readable and made the generated dump difficult to review or debug:
+
+```yaml
+# services.yaml — 3.x (unreadable)
+services:
+  QXBwL1NlcnZpY2UvTWFpbGVy:
+    class: ...
+```
+
+Starting with **4.0**, service IDs are derived from the file path **relative to `defaultDir`** with the extension stripped. The generated dump is now human-readable:
+
+```yaml
+# services.yaml — 4.x (readable, default)
+services:
+  Service/Mailer:
+    class: /Service/Mailer
+    arguments:
+      - '@Service/Transport'
+  Service/Transport:
+    class: /Service/Transport
+    arguments: []
+```
+
+### Available strategies
+
+| Strategy | Default | Service ID example | Description |
+|---|---|---|---|
+| `readable` | ✅ v4.0+ | `Service/Mailer` | Path relative to `defaultDir`, extension stripped |
+| `legacy` | v3.x | `U2VydmljZS9NYWlsZXI=` | Base64-encoded absolute path |
+
+### Switching back to the legacy strategy
+
+If you need to opt back in to the 3.x base64 strategy (e.g., for gradual migration), call `makeIdLegacy()` before processing:
+
+```ts
+const autowire = new Autowire(container)
+autowire.makeIdLegacy() // switch back to base64-encoded IDs
+await autowire.process()
+```
+
+### Backward-compatibility aliases
+
+When the readable strategy is active (the default in 4.x), NDI **automatically registers a legacy alias** for every service so that any existing code that looked up services by their old base64 ID continues to work without modification:
+
+```ts
+// Both of these work in 4.x when using the readable strategy:
+container.get(MyService)               // recommended — by class
+container.get('Service/Mailer')        // readable ID (v4.x)
+container.get('U2VydmljZS9NYWlsZXI=') // legacy base64 alias — still works
+```
+
+### Migration from 3.x to 4.x
+
+**No code changes are required if you retrieve services by class** (the recommended approach):
+
+```ts
+container.get(MyService) // works with both strategies
+```
+
+If you retrieve services by string ID and relied on the legacy base64 format, you have two options:
+
+1. **Regenerate the dump file** — run Autowire once and let it write the new `services.yaml` with readable IDs.
+2. **Opt in to the legacy strategy** — call `makeIdLegacy()` to keep base64 IDs.
+
 ## Autowiring with Interfaces
 
 When you need to type-hint interfaces instead of concrete classes, autowiring still works seamlessly. This is useful when you want to decouple your code by programming to abstractions.

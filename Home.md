@@ -4,6 +4,8 @@ Standardize and centralize object creation with a lightweight, configurable cont
 
 The Node Dependency Injection component allows you to standardize and centralize the way objects are constructed in your application.
 
+> **v4.0.0** — Autowire now generates **human-readable service IDs** by default. See the [Autowire](Autowire) and [migration guide](https://github.com/zazoomauro/node-dependency-injection/blob/master/UPGRADE-4.0.md) for details.
+
 ## Recommended learning path (priority order)
 
 1. [Installation](GettingStarted)
@@ -11,9 +13,10 @@ The Node Dependency Injection component allows you to standardize and centralize
 3. [Parameters](Parameters)
 4. [Defining Services Dependencies Automatically (Autowiring)](Autowire)
 5. [Binding Arguments by Name](Bind)
-6. [Compiling the Container](CompilingContainer)
-7. [Container Validation](ContainerValidation)
-8. [Conditional Services](ConditionalServices)
+6. [Keyed Services](KeyedServices)
+7. [Conditional Services](ConditionalServices)
+8. [Compiling the Container](CompilingContainer)
+9. [Container Validation](ContainerValidation)
 
 ## Basic usage
 

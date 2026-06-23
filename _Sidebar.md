@@ -22,6 +22,8 @@
 
 **[Compiler Pass](CompilerPass)**
 
+**[Graph Exporter](GraphExporter)**
+
 **[Named exports and multiple class exports](NamedMultiple)**
 
 **[Working with definitions](WorkingWithDefinitions)**

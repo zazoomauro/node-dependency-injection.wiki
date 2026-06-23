@@ -1,135 +1,224 @@
 # CLI Tools
 
-Generate config files, validate wiring, and inspect container definitions from the terminal.
+The `ndi` command-line tool lets you create configuration files, inspect services, validate your container, and export dependency graphs — all without writing a single line of code.
 
-`node-dependency-injection` ships with a command-line interface that helps you create and validate configuration files, and inspect service definitions.
+## Installation
 
-After installing the package, the `ndi` binary is available:
+The CLI is included when you install the package:
 
-```sh
-npx ndi --help
+```bash
+npm install node-dependency-injection
 ```
+
+The `ndi` binary is then available in `./node_modules/.bin/ndi`, or globally if you install with `-g`.
+
+## Commands overview
+
+| Command | Description |
+|---|---|
+| [`config:create`](#configcreate) | Create an empty configuration file |
+| [`config:check`](#configcheck) | Check a configuration file for syntax errors |
+| [`container:service`](#containerservice) | Inspect a single service definition |
+| [`container:graph`](#containergraph) | Export the service dependency graph |
+| [`container:validate`](#containervalidate) | Validate the full service container |
 
 ---
 
-### `ndi config:create`
+## `config:create`
 
-Creates an empty configuration file in the given directory.
+Creates an empty configuration file in the format of your choice.
 
-```sh
-ndi config:create [options] <path>
+```bash
+ndi config:create <path> [options]
 ```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<path>` | Directory where the configuration file will be created |
 
 **Options**
 
 | Option | Default | Description |
-|--------|---------|-------------|
-| `-n, --name <name>` | `services` | Name of the output file (without extension) |
-| `-f, --format <format>` | `yaml` | Format of the output file (`yaml`, `json`, `js`) |
+|---|---|---|
+| `-n, --name <name>` | `services` | File name (without extension) |
+| `-f, --format <format>` | `yaml` | File format: `yaml`, `json`, `js`, `xml` |
 
 **Examples**
 
-```sh
-# Create services.yaml in the current directory
-ndi config:create .
+```bash
+# Create services.yaml in ./config
+ndi config:create ./config
 
-# Create a JSON file named container in src/
-ndi config:create --name=container --format=json src/
-
-# Create a JS file
-ndi config:create --format=js ./config
+# Create my-services.json in ./config
+ndi config:create ./config --name my-services --format json
 ```
 
 ---
 
-### `ndi config:check`
+## `config:check`
 
-Validates a configuration file and reports any errors. Supports `.yaml`, `.json` and `.js` formats — the format is detected automatically from the file extension.
+Loads a configuration file and reports any syntax or parsing errors.
 
-```sh
+```bash
 ndi config:check <path>
 ```
 
-**Examples**
+**Arguments**
 
-```sh
-# Check a YAML configuration file
+| Argument | Description |
+|---|---|
+| `<path>` | Path to the configuration file (`.yaml`, `.json`, `.js`, or `.xml`) |
+
+The format is detected automatically from the file extension.
+
+**Exit codes**
+
+| Code | Meaning |
+|---|---|
+| `0` | File is valid |
+| `1` | File contains errors |
+
+**Example**
+
+```bash
 ndi config:check ./config/services.yaml
-
-# Check a JSON configuration file
-ndi config:check ./config/services.json
-
-# Check a JS configuration file
-ndi config:check ./config/services.js
 ```
-
-On success the command exits with code `0`. On failure it prints the error message and exits with code `1`.
 
 ---
 
-### `ndi container:service`
+## `container:service`
 
-Displays detailed information about a specific service registered in a configuration file.
+Displays detailed information about a single registered service.
 
-```sh
+```bash
 ndi container:service <path> <service>
 ```
 
 **Arguments**
 
 | Argument | Description |
-|----------|-------------|
-| `path` | Path to the configuration file (YAML, JSON or JS) |
-| `service` | Service ID to inspect |
+|---|---|
+| `<path>` | Path to the configuration file |
+| `<service>` | Service ID to inspect |
 
 **Example**
 
-```sh
-ndi container:service ./config/services.yaml app.mailer
+```bash
+ndi container:service ./config/services.yaml mailer
 ```
 
-The output is a table showing:
-
-- **Key** — the service ID
-- **Class Name** — the class used to instantiate the service
-- **Arguments** — constructor arguments and their types/IDs
-- **Public** — whether the service is publicly accessible
-- **Calls** — configured method calls (setter injection)
-- **Tags** — tags attached to the service
-- **Properties** — injected properties
-- **Laziness** — whether the service is lazy
+The output is a table showing the service's class, arguments, public flag, method calls, tags, properties, laziness, deprecated message, factory, synthetic flag, decoration, shared scope, and parent.
 
 ---
 
-### `ndi container:validate`
+## `container:graph`
 
-Validates container configuration and dependency graph with a detailed report.
+Exports the service dependency graph in one of several formats.
 
-```sh
-ndi container:validate [options] <path>
+```bash
+ndi container:graph <path> [options]
 ```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<path>` | Path to the configuration file |
 
 **Options**
 
 | Option | Default | Description |
-|--------|---------|-------------|
-| `--format <format>` | `text` | Output format (`text`, `json`) |
-| `--strict` | `false` | Exit with code `1` when warnings are present |
+|---|---|---|
+| `--format <format>` | `mermaid` | Output format: `mermaid`, `dot`, or `json` |
+| `--filter <pattern>` | — | Keep only services whose ID matches this regex |
+| `--tag <name>` | — | Keep only services that have the given tag |
+| `--root <id>` | — | Show graph starting from this root service |
+| `--depth <number>` | unlimited | Maximum traversal depth when `--root` is set |
+| `--exclude-private` | `false` | Exclude services marked as private |
 
 **Examples**
 
-```sh
-# Human-readable report
-ndi container:validate ./config/services.yaml
+```bash
+# Print a Mermaid diagram to stdout
+ndi container:graph ./config/services.yaml
 
-# JSON output for CI pipelines
-ndi container:validate --format=json ./config/services.yaml
+# Export as Graphviz DOT
+ndi container:graph ./config/services.yaml --format dot
 
-# Fail on warnings too
-ndi container:validate --strict ./config/services.yaml
+# Export as JSON, filtered to the payment group
+ndi container:graph ./config/services.yaml --format json --filter '^payment\.'
+
+# Show only the subtree of 'checkout', 2 levels deep
+ndi container:graph ./config/services.yaml --root checkout --depth 2
+
+# Pipe a Mermaid diagram into a file
+ndi container:graph ./config/services.yaml > graph.mmd
 ```
 
-Exit codes:
+See the [Graph Exporter](GraphExporter) guide for details on the output formats and filtering options.
 
-- `0`: no validation errors (and no warnings when `--strict` is enabled)
-- `1`: validation errors found, or warnings with `--strict`
+---
+
+## `container:validate`
+
+Compiles and validates the full service container, reporting errors, warnings, and informational messages.
+
+```bash
+ndi container:validate <path> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<path>` | Path to the configuration file |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--strict` | `false` | Exit with code `1` on warnings as well as errors |
+| `--format <format>` | `text` | Output format: `text` or `json` |
+
+**Exit codes**
+
+| Code | Meaning |
+|---|---|
+| `0` | Container is valid (no errors; no warnings when `--strict` is used) |
+| `1` | Container has errors (or warnings in `--strict` mode) |
+
+**Examples**
+
+```bash
+# Validate with human-readable output
+ndi container:validate ./config/services.yaml
+
+# Validate in strict mode (warnings also fail the build)
+ndi container:validate ./config/services.yaml --strict
+
+# Machine-readable JSON output (useful in CI pipelines)
+ndi container:validate ./config/services.yaml --format json
+```
+
+**JSON output shape**
+
+```json
+{
+  "isValid": true,
+  "serviceCount": 12,
+  "errors": [],
+  "warnings": [],
+  "info": []
+}
+```
+
+---
+
+## Related guides
+
+- [Configuration Files](ConfigurationFiles)
+- [Container Validation](ContainerValidation)
+- [Graph Exporter](GraphExporter)
+- [Compiling Container](CompilingContainer)
