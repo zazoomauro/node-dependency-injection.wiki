@@ -226,6 +226,52 @@ await this._container.compile();
 
 This setup ensures that in production, the container loads from the transpiled `dist` folder, while in development, it uses the source directory.
 
+## Declaring `dumpFile` in `_defaults` (YAML config)
+
+Instead of wiring the dump programmatically, you can declare the output file directly inside the `_defaults` block of your services YAML. When `dumpFile` is present, the compiled container is written to disk automatically after `Autowire` finishes — no additional code required.
+
+```yaml
+# config/services.yaml
+services:
+    _defaults:
+        autowire: true
+        rootDir: ../src
+        dumpFile: ../dist/services.yaml
+```
+
+### How it works
+
+After `_parseDefaults` processes the `_defaults` block, it calls `ServiceFile.generateFromContainer()` with the resolved path and writes the dump file. The dump format is chosen automatically based on the file extension:
+
+| Extension | Format |
+|---|---|
+| `.yaml` / `.yml` | YAML |
+| `.json` | JSON |
+| `.js` | JS module |
+| `.xml` | XML |
+
+### Relative paths
+
+The value of `dumpFile` is resolved **relative to the directory of the YAML config file** where `_defaults` is declared (the same convention used for `rootDir`).
+
+### Dev/prod pattern
+
+With `dumpFile` in place you can implement the full dev/prod workflow without any programmatic setup:
+
+```js
+const configFile: string = process.env.NODE_ENV === 'development'
+    // Scans the source tree and writes the dump automatically
+    ? '/path/to/config/services.yaml'
+    // Loads the pre-compiled dump — no filesystem scanning
+    : '/path/to/dist/services.yaml';
+
+const loader = new YamlFileLoader(container)
+await loader.load(configFile)
+await container.compile()
+```
+
+> In production the dump file loaded by `YamlFileLoader` is a plain services manifest — it no longer contains a `_defaults` block, so autowire does **not** run again and startup is fast.
+
 ## Autowiring Keyed Services
 
 To inject a keyed service (or a full keyed group) into a typed constructor parameter, register a **bind** whose name matches the parameter name. Named binds take priority over type-based resolution.
