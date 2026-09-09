@@ -79,6 +79,16 @@ payment.router:
   arguments: ['@keyed_group(payment)']
 ```
 
+## Keyed defaults and cardinality
+
+Keyed groups are plural collections, so a group does not require a default:
+
+- **Zero defaults:** valid. Explicit keyed lookups and full-group lookups work.
+- **One default:** valid. `getKeyed('payment')` resolves that implementation.
+- **Multiple defaults:** invalid because the singular lookup would be ambiguous.
+
+The same rules apply to YAML `default: true` and the programmatic `.setDefault(true)` API. Validation reports multiple defaults as `keyed_group_multiple_defaults`. A group with no default is not a validation error, although `getKeyed('payment')` without a key still requires exactly one default and therefore throws when no default is asserted.
+
 ## Autowire integration
 
 When using [Autowire](Autowire) you can inject keyed services into **typed** TypeScript constructor parameters by registering a bind whose name matches the parameter name exactly.

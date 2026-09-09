@@ -33,6 +33,8 @@ Validation checks
 - Missing dependency
 - Circular dependency
 - Unresolved parameters (`%param%`)
+- Invalid alias (`invalid_alias`) when an alias points directly to an unregistered service
+- Multiple keyed defaults (`keyed_group_multiple_defaults`)
 
 ### Warnings
 
@@ -42,7 +44,6 @@ Validation checks
 ### Info
 
 - Tagged services without any tag consumer
-- Keyed tag groups with multiple services and no `default: true`
 
 CLI usage
 ---------
@@ -69,3 +70,6 @@ Notes
 
 - Without `validate: true`, compile behaves as before.
 - With `throwOnError: false`, compile returns the full validation report instead of throwing.
+- Validation runs before and after compilation, so aliases added or invalidated by compiler passes are checked against the compiled graph as well.
+- Alias validation follows runtime lookup semantics: an alias is checked against its direct target, and an alias-to-alias target must itself be a registered service id.
+- Without validation, an unused invalid alias is not proactively rejected and fails naturally when requested.

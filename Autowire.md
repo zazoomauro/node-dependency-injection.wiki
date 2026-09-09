@@ -50,6 +50,7 @@ To understand the configuration behind this, here's how you could explicitly set
 services:
     _defaults:
         autowire: true
+        autowireAliasResolution: first
         rootDir: ../src  # Set this relative to your file path
 ```
 
@@ -164,6 +165,32 @@ export default class SomeClient
 ```
 
 This allows for more flexibility, enabling you to swap out implementations of `Transformer` without changing the client.
+
+### Interface alias resolution
+
+When TypeScript autowiring discovers a class that implements an interface, it can create an alias from the interface to that implementation. The `autowireAliasResolution` option controls how that alias is selected when multiple implementations are discovered.
+
+```yaml
+services:
+    _defaults:
+        autowire: true
+        autowireAliasResolution: first
+        rootDir: ../src
+```
+
+The default is `first`, which preserves the historical behavior: the first discovered implementation creates the alias and later implementations leave it unchanged.
+
+| Policy | Discovery-time behavior | Late behavior |
+|---|---|---|
+| `first` | First discovered implementation creates the alias | No additional resolution |
+| `first-or-unique` | Same as `first` | If the alias is missing or invalid and exactly one discovered implementation remains, repair it |
+| `unique` | Record candidates without creating an interface alias | Create or repair the alias only when exactly one discovered implementation remains |
+| `unique-or-fail` | Record candidates without creating an interface alias | Resolve a unique candidate; throw `AmbiguousAutowireException` if a singular autowired request remains ambiguous |
+| `none` | Do not create interface aliases | Do not create interface aliases |
+
+Late resolution runs after `beforeOptimization` compiler passes and before optimization begins instantiating definitions. This allows conditions, explicit aliases, binds, `AutowireOverridePass`, and user compiler passes to clarify the graph before uniqueness is evaluated.
+
+An existing valid alias is authoritative, regardless of whether it was configured explicitly, created by autowiring, or added by a compiler pass. Candidate selection only includes implementations discovered by TypeScript autowiring; runtime JavaScript definitions do not carry TypeScript interface metadata.
 
 ## Overriding Arguments with Autowiring
 

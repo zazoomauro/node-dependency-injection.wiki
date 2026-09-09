@@ -193,3 +193,29 @@ definition.addArgument(new TagReference('repository'))
 ```
 
 The container will resolve the `TagReference` at compile time and pass an array of all matching service instances to the constructor.
+
+## Tagged collection references
+
+The explicit `@tagged(...)` reference syntax provides Symfony-style tagged-iterator behavior while preserving the existing `!tagged <tag>` syntax for compatibility.
+
+```yaml
+services:
+  handler_registry:
+    class: ./HandlerRegistry
+    arguments:
+      - '@tagged(app.handler)'
+```
+
+`@tagged(app.handler)` injects all services carrying the `app.handler` tag. Tag entries with an integer `priority` attribute are ordered from highest to lowest priority; entries with equal priority retain definition order.
+
+```yaml
+services:
+  handler_registry:
+    class: ./HandlerRegistry
+    arguments:
+      - '@tagged(app.handler, key)'
+```
+
+When an index attribute is supplied, `@tagged(app.handler, key)` injects a `Map` keyed by the `key` tag attribute. If a tagged service does not define that attribute, its service id is used as the key.
+
+The container only gives these two attributes (`priority` for ordering and the requested index attribute for projection) meaning in this reference form. Other tag attributes remain consumer-owned metadata and can be interpreted by compiler passes or the consuming service. The legacy `!tagged` form continues to return an array in definition order without applying priority or arbitrary attribute semantics.
